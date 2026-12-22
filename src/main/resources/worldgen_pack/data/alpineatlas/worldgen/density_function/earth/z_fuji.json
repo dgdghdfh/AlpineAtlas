@@ -1,0 +1,95 @@
+{
+  "type": "minecraft:add",
+  "left": "alpineatlas:earth/z",
+  "right": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": {
+        "type": "minecraft:gradient",
+        "axis": "z",
+        "from_coordinate": -3800,
+        "to_coordinate": -3760,
+        "from_value": 0,
+        "to_value": 1,
+        "tiling": "repeat"
+      },
+      "points": [
+        {
+          "location": 0,
+          "value": 0,
+          "derivative": 240
+        },
+        {
+          "location": 0.008,
+          "value": 1.782767,
+          "derivative": 93.853626
+        },
+        {
+          "location": 0.024,
+          "value": 2.733177,
+          "derivative": 39.550035
+        },
+        {
+          "location": 0.06,
+          "value": 3.560678,
+          "derivative": 12.571716
+        },
+        {
+          "location": 0.12,
+          "value": 3.847375,
+          "derivative": -0.656723
+        },
+        {
+          "location": 0.22,
+          "value": 3.326605,
+          "derivative": -8.442715
+        },
+        {
+          "location": 0.35,
+          "value": 1.944412,
+          "derivative": -12.189792
+        },
+        {
+          "location": 0.5,
+          "value": 0,
+          "derivative": -13.333333
+        },
+        {
+          "location": 0.65,
+          "value": -1.944412,
+          "derivative": -12.189792
+        },
+        {
+          "location": 0.78,
+          "value": -3.326605,
+          "derivative": -8.442715
+        },
+        {
+          "location": 0.88,
+          "value": -3.847375,
+          "derivative": -0.656723
+        },
+        {
+          "location": 0.94,
+          "value": -3.560678,
+          "derivative": 12.571716
+        },
+        {
+          "location": 0.976,
+          "value": -2.733177,
+          "derivative": 39.550035
+        },
+        {
+          "location": 0.992,
+          "value": -1.782767,
+          "derivative": 93.853626
+        },
+        {
+          "location": 1,
+          "value": 0,
+          "derivative": 240
+        }
+      ]
+    }
+  }
+}

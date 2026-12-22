@@ -1,0 +1,56 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "alpineatlas:terrain_relief",
+      "points": [
+        {
+          "location": -95,
+          "value": -0.98,
+          "derivative": 0
+        },
+        {
+          "location": -31,
+          "value": -0.5,
+          "derivative": 0.012
+        },
+        {
+          "location": -8,
+          "value": -0.19,
+          "derivative": 0.01
+        },
+        {
+          "location": 0,
+          "value": -0.108,
+          "derivative": 0.009
+        },
+        {
+          "location": 16,
+          "value": 0.01,
+          "derivative": 0.007
+        },
+        {
+          "location": 56,
+          "value": 0.21,
+          "derivative": 0.0034
+        },
+        {
+          "location": 210,
+          "value": 0.46,
+          "derivative": 0.001
+        },
+        {
+          "location": 700,
+          "value": 0.8,
+          "derivative": 0.00032
+        },
+        {
+          "location": 1220,
+          "value": 0.88,
+          "derivative": 0
+        }
+      ]
+    }
+  }
+}

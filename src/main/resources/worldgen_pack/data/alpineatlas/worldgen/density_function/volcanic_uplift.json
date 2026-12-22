@@ -1,0 +1,54 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": {
+          "type": "minecraft:noise",
+          "noise": "alpineatlas:volcanoes",
+          "xz_scale": 0.91,
+          "y_scale": 0
+        },
+        "points": [
+          {
+            "location": 0.49,
+            "value": 0,
+            "derivative": 0
+          },
+          {
+            "location": 0.58,
+            "value": 37,
+            "derivative": 780
+          },
+          {
+            "location": 0.68,
+            "value": 177,
+            "derivative": 1910
+          },
+          {
+            "location": 0.748,
+            "value": 327,
+            "derivative": 0
+          },
+          {
+            "location": 0.796,
+            "value": 230,
+            "derivative": 0
+          },
+          {
+            "location": 0.95,
+            "value": 203,
+            "derivative": 0
+          }
+        ]
+      }
+    },
+    "right": {
+      "type": "minecraft:sub",
+      "left": 1,
+      "right": "alpineatlas:mountain_belt"
+    }
+  }
+}

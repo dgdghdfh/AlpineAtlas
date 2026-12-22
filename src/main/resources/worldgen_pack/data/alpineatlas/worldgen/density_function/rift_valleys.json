@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "alpineatlas:river_axis",
+        "points": [
+          {
+            "location": 0.007,
+            "value": 1,
+            "derivative": 0
+          },
+          {
+            "location": 0.029,
+            "value": 0.88,
+            "derivative": -8
+          },
+          {
+            "location": 0.069,
+            "value": 0.36,
+            "derivative": -5
+          },
+          {
+            "location": 0.195,
+            "value": 0,
+            "derivative": 0
+          }
+        ]
+      }
+    },
+    "right": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:mul",
+        "left": 148,
+        "right": "alpineatlas:plateau"
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": 175,
+        "right": "alpineatlas:mountain_belt"
+      }
+    }
+  }
+}

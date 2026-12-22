@@ -1,0 +1,15 @@
+name: AlpineAtlas
+version: '0.8.0'
+main: dev.alpineatlas.AlpineAtlasPlugin
+bootstrapper: dev.alpineatlas.AtlasBootstrap
+api-version: '26.3'
+load: STARTUP
+description: Paper 26.3 大陆、真实地貌与地域建筑
+authors: [AlpineAtlas]
+permissions:
+  alpineatlas.locate:
+    description: 查看建筑生成记录
+    default: op
+  alpineatlas.terrain:
+    description: 查看 14 处真实地貌坐标
+    default: op

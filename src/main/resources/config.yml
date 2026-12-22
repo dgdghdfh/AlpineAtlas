@@ -1,0 +1,11 @@
+# 平均每多少个新区块安排一次选址，1 到 4096。默认 12，水面和陡坡会跳过。
+# 更改后完整重启服务器。已生成的区块不会补刷建筑。
+structures:
+  chance-denominator: 12
+  # 设为 true 时允许在冰面或浅水处选址：浅水柱会填上地基，水深超过上限的水面仍跳过。
+  allow-waterfront: false
+  waterfront-max-depth: 4
+# 每个世界保留的建筑记录条数上限，超过后移除最早的记录。记录保存在世界文件夹内。
+buildings:
+  max-entries: 100000
+config-version: 3

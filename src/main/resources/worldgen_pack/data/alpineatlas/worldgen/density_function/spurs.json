@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:noise",
+    "noise": "alpineatlas:spurs",
+    "xz_scale": 1.02,
+    "y_scale": 0
+  }
+}

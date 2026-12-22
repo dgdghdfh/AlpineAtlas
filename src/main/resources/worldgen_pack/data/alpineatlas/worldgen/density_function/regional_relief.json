@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:lerp",
+        "alpha": "alpineatlas:land_mask",
+        "first": "alpineatlas:coastal_shelf",
+        "second": "alpineatlas:lowlands"
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": "alpineatlas:land_mask",
+        "right": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:add",
+              "left": "alpineatlas:range_relief",
+              "right": "alpineatlas:plateau_relief"
+            },
+            "right": "alpineatlas:volcanic_uplift"
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": "alpineatlas:rift_valleys",
+            "right": -1
+          }
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": "alpineatlas:detail",
+      "right": 1.85
+    }
+  }
+}

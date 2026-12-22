@@ -1,0 +1,11 @@
+{
+  "type": "alpineatlas:overworld",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "alpineatlas:overworld",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "preset": "minecraft:overworld"
+    }
+  }
+}

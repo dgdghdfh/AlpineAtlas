@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:noise",
+    "noise": "alpineatlas:detail",
+    "xz_scale": 0.84,
+    "y_scale": 0
+  }
+}

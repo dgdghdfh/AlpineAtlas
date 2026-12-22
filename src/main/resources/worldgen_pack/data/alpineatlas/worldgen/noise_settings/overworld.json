@@ -1,0 +1,74 @@
+{
+  "aquifers": {
+    "barrier": {
+      "type": "minecraft:noise",
+      "noise": "minecraft:aquifer_barrier",
+      "xz_scale": 1,
+      "y_scale": 0.5
+    },
+    "exclusion": 0,
+    "fluid_level_floodedness": {
+      "type": "minecraft:noise",
+      "noise": "minecraft:aquifer_fluid_level_floodedness",
+      "xz_scale": 1,
+      "y_scale": 0.67
+    },
+    "fluid_level_spread": {
+      "type": "minecraft:noise",
+      "noise": "minecraft:aquifer_fluid_level_spread",
+      "xz_scale": 1,
+      "y_scale": 0.7142857142857143
+    },
+    "lava": {
+      "type": "minecraft:noise",
+      "noise": "minecraft:aquifer_lava",
+      "xz_scale": 1,
+      "y_scale": 1
+    },
+    "surface_level": "alpineatlas:surface_level"
+  },
+  "default_block": "minecraft:stone",
+  "default_fluid": "minecraft:water",
+  "disable_mob_generation": false,
+  "legacy_random_source": false,
+  "material_rule": "alpineatlas:surface",
+  "noise": {
+    "min_y": -64,
+    "height": 2048
+  },
+  "noise_router": {
+    "chunk_surface_level": "alpineatlas:surface_level",
+    "continents": "alpineatlas:biome_continents",
+    "depth": "alpineatlas:biome_depth",
+    "erosion": "minecraft:overworld/erosion",
+    "final_density": "alpineatlas:final_density",
+    "ridges": "alpineatlas:biome_ridges",
+    "temperature": "alpineatlas:temperature",
+    "vegetation": "minecraft:overworld/vegetation"
+  },
+  "sea_level": 95,
+  "spawn_target": [
+    {
+      "alpineatlas:continents": [
+        0.02,
+        0.65
+      ],
+      "alpineatlas:ridges": [
+        -0.19,
+        0.105
+      ],
+      "minecraft:overworld/erosion": [
+        -0.6,
+        0.65
+      ],
+      "minecraft:overworld/temperature": [
+        -0.82,
+        0.82
+      ],
+      "minecraft:overworld/vegetation": [
+        -0.9,
+        0.8
+      ]
+    }
+  ]
+}

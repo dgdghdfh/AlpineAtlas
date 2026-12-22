@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": {
+        "type": "minecraft:abs",
+        "input": {
+          "type": "minecraft:add",
+          "left": "alpineatlas:spurs",
+          "right": {
+            "type": "minecraft:mul",
+            "left": "alpineatlas:hills",
+            "right": 0.19
+          }
+        }
+      },
+      "points": [
+        {
+          "location": 0,
+          "value": 0.98,
+          "derivative": -0.95
+        },
+        {
+          "location": 0.17,
+          "value": 0.8,
+          "derivative": -0.98
+        },
+        {
+          "location": 0.42,
+          "value": 0.56,
+          "derivative": -0.73
+        },
+        {
+          "location": 0.8,
+          "value": 0.39,
+          "derivative": -0.26
+        },
+        {
+          "location": 1.1,
+          "value": 0.34,
+          "derivative": 0
+        }
+      ]
+    }
+  }
+}

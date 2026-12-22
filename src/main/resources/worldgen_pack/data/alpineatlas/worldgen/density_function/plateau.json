@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "alpineatlas:ridges",
+      "points": [
+        {
+          "location": -0.77,
+          "value": 1,
+          "derivative": 0
+        },
+        {
+          "location": -0.54,
+          "value": 0.84,
+          "derivative": 0
+        },
+        {
+          "location": -0.48,
+          "value": 0.81,
+          "derivative": -0.9
+        },
+        {
+          "location": -0.36,
+          "value": 0.25,
+          "derivative": -1.62
+        },
+        {
+          "location": -0.19,
+          "value": 0,
+          "derivative": 0
+        }
+      ]
+    }
+  }
+}

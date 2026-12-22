@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:lerp",
+    "alpha": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "alpineatlas:terrain_relief",
+        "points": [
+          {
+            "location": 0,
+            "value": 0,
+            "derivative": 0
+          },
+          {
+            "location": 9,
+            "value": 0.86,
+            "derivative": 0
+          },
+          {
+            "location": 56,
+            "value": 1,
+            "derivative": 0
+          }
+        ]
+      }
+    },
+    "first": {
+      "type": "minecraft:mul",
+      "left": "alpineatlas:river_axis",
+      "right": 0.8
+    },
+    "second": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:mul",
+        "left": 0.68,
+        "right": "minecraft:overworld/ridges"
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": 0.42,
+        "right": "alpineatlas:ridges"
+      }
+    }
+  }
+}

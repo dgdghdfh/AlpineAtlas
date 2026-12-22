@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": 95,
+    "right": "alpineatlas:terrain_relief"
+  }
+}

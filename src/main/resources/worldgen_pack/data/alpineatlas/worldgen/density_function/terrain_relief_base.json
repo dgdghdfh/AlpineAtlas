@@ -1,0 +1,173 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:clamp",
+    "input": {
+      "type": "minecraft:lerp",
+      "alpha": "alpineatlas:earth/rhine_blend",
+      "first": {
+        "type": "minecraft:lerp",
+        "alpha": "alpineatlas:earth/tuscany_blend",
+        "first": {
+          "type": "minecraft:lerp",
+          "alpha": "alpineatlas:earth/yosemite_blend",
+          "first": {
+            "type": "minecraft:lerp",
+            "alpha": "alpineatlas:earth/canyon_blend",
+            "first": {
+              "type": "minecraft:lerp",
+              "alpha": "alpineatlas:earth/everest_blend",
+              "first": {
+                "type": "minecraft:lerp",
+                "alpha": "alpineatlas:earth/fuji_blend",
+                "first": "alpineatlas:regional_relief",
+                "second": {
+                  "type": "minecraft:add",
+                  "left": "alpineatlas:earth/fuji",
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": "alpineatlas:detail",
+                    "right": 2.8
+                  }
+                }
+              },
+              "second": {
+                "type": "minecraft:add",
+                "left": "alpineatlas:earth/everest",
+                "right": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:mul",
+                    "left": "alpineatlas:detail",
+                    "right": 5
+                  },
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": "alpineatlas:hills",
+                    "right": 6
+                  }
+                }
+              }
+            },
+            "second": {
+              "type": "minecraft:add",
+              "left": "alpineatlas:earth/canyon",
+              "right": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:mul",
+                  "left": "alpineatlas:detail",
+                  "right": 5
+                },
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": "alpineatlas:hills",
+                  "right": 6
+                }
+              }
+            }
+          },
+          "second": {
+            "type": "minecraft:add",
+            "left": "alpineatlas:earth/yosemite",
+            "right": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:mul",
+                "left": "alpineatlas:detail",
+                "right": 5
+              },
+              "right": {
+                "type": "minecraft:mul",
+                "left": "alpineatlas:hills",
+                "right": 6
+              }
+            }
+          }
+        },
+        "second": {
+          "type": "minecraft:add",
+          "left": "alpineatlas:earth/tuscany",
+          "right": {
+            "type": "minecraft:mul",
+            "left": "alpineatlas:detail",
+            "right": 2.8
+          }
+        }
+      },
+      "second": {
+        "type": "minecraft:lerp",
+        "alpha": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": {
+              "type": "minecraft:abs",
+              "input": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:sub",
+                      "left": "alpineatlas:earth/x",
+                      "right": -3200
+                    },
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": 1.27,
+                      "right": {
+                        "type": "minecraft:sub",
+                        "left": "alpineatlas:earth/z",
+                        "right": 2800
+                      }
+                    }
+                  },
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": "alpineatlas:hills",
+                    "right": 82
+                  }
+                },
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": "alpineatlas:spurs",
+                  "right": 96
+                }
+              }
+            },
+            "points": [
+              {
+                "location": 19,
+                "value": 1,
+                "derivative": 0
+              },
+              {
+                "location": 42,
+                "value": 0.53,
+                "derivative": -0.022
+              },
+              {
+                "location": 96,
+                "value": 0,
+                "derivative": 0
+              }
+            ]
+          }
+        },
+        "first": {
+          "type": "minecraft:add",
+          "left": "alpineatlas:earth/rhine",
+          "right": {
+            "type": "minecraft:mul",
+            "left": "alpineatlas:detail",
+            "right": 0.9
+          }
+        },
+        "second": -5
+      }
+    },
+    "min": -108,
+    "max": 1800
+  }
+}

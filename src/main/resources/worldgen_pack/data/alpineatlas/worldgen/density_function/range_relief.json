@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": "alpineatlas:mountain_belt",
+    "right": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": 1690,
+          "right": "alpineatlas:ridge_peaks"
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": 40,
+          "right": "alpineatlas:hills"
+        }
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": 8,
+        "right": "alpineatlas:detail"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": {
+        "type": "minecraft:noise",
+        "noise": "alpineatlas:provinces",
+        "xz_scale": 1.36,
+        "y_scale": 0
+      },
+      "points": [
+        {
+          "location": -0.32,
+          "value": 0,
+          "derivative": 0
+        },
+        {
+          "location": -0.08,
+          "value": 0.08,
+          "derivative": 0.96
+        },
+        {
+          "location": 0.24,
+          "value": 0.84,
+          "derivative": 1.2
+        },
+        {
+          "location": 0.48,
+          "value": 1,
+          "derivative": 0
+        }
+      ]
+    }
+  }
+}

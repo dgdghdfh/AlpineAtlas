@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:add",
+  "left": "alpineatlas:vertical_baseline",
+  "right": "alpineatlas:terrain_relief"
+}

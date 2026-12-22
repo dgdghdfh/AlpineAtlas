@@ -1,0 +1,18 @@
+# Gradle / build output
+build/
+.gradle/
+out/
+
+# Local editor / OS noise
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local smoke-test servers and tooling scratch
+smoke-*/
+work/
+*.log
+__pycache__/
+*.pyc

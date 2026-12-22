@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "alpineatlas:continents",
+      "points": [
+        {
+          "location": -0.11,
+          "value": 0,
+          "derivative": 0
+        },
+        {
+          "location": 0.13,
+          "value": 1,
+          "derivative": 0
+        }
+      ]
+    }
+  }
+}

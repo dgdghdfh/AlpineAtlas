@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "alpineatlas:river_axis",
+      "points": [
+        {
+          "location": 0.005,
+          "value": -7,
+          "derivative": 0
+        },
+        {
+          "location": 0.023,
+          "value": -0.85,
+          "derivative": 212
+        },
+        {
+          "location": 0.05,
+          "value": 3.5,
+          "derivative": 78
+        },
+        {
+          "location": 0.16,
+          "value": 8,
+          "derivative": 0
+        }
+      ]
+    }
+  }
+}
