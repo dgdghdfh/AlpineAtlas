@@ -18,26 +18,11 @@ Paper 26.3 terrain and structures plugin. Its custom world-generation data pack 
 | `docs/` | Terrain elevation preview and the structure overview render. |
 
 
-## Repository layout
-
-- [Release 0.8.0 - AlpineAtlas-0.8.0.jar](https://github.com/dgdghdfh/AlpineAtlas/releases/download/0.8.0/AlpineAtlas-0.8.0.jar) (981 KB)
-
-## Repository layout
-
-| Path | Contents |
-| --- | --- |
-| src/main/java/dev/alpineatlas/ | The plugin: bootstrap, blueprint reader, structure populator, building index. |
-| src/main/resources/blueprints.bin | Packed voxel blueprints for all 24 structures (binary format v2). |
-| src/main/resources/worldgen_pack/ | The bundled AlpineAtlas/worldgen data pack (elevation, biomes, dimension type). |
-| lender/ | The Blender source that designs the blueprints, plus the exported design JSON. |
-| 	ools/ | Terrain relief builder and the elevation-tile fetcher. |
-| docs/ | Terrain elevation preview and the structure overview render. |
-
 ## 0.8.0 changes
 
 - **Foundations now follow the slope.** All 24 blueprints are rebuilt against a south-low/north-high terrain reference: plinths and wall bases gain stone skirts that reach down to the slope instead of hanging in the air, and ground above the building is filled in. Ground paving is re-seated column by column to the slope.
 - **Entrance steps follow the terrain.** For each design, the paving inside the entrance corridor (3 blocks wide, from the first step to the south edge) is lowered to a sloped profile; the lowest step of every column is recorded as a "dynamic step" column (319 in total, 0–28 per design). At placement time the plugin reads the actual surface height of that column and seats the stair there, so each site gets its own step count and run. `Blueprints.java` binary format is now v2 (stores the dynamic step columns); `RegionalStructurePopulator.placeStructure` first places the static blocks (filling foundation up to the surface and trimming terrain above the roof), then seats the step columns on the terrain. Site-slope and foundation-depth limits are unchanged.
-- **Blueprint data.** The 24 blueprints total 23,583 blocks (12,446 in v3), declared radii 4–6 blocks, height limit 96; all 127 palette block states validate against Paper.
+- **Blueprint data.** The 24 blueprints total 23,582 blocks (12,446 in v3), with a site radius of 4–6 blocks in x and 7 blocks in z; foundations reach 5 blocks below ground (y = -5) and the tallest building is 33 blocks (the lighthouse). All 126 palette block states validate against Paper.
 - **Preview renders.** The Blender scene is now a south-low/north-high grass slope so the previews show the step-run and skirt behaviour directly.
 
 ## 0.7.0 changes
@@ -109,7 +94,7 @@ This is a local preview of the generated elevation field, not an in-game screens
 
 ![AlpineAtlas terrain elevation preview](docs/terrain-overview.png)
 
-## Structures
+## Structure preview
 
 All 24 structures, rendered from the Blender blueprints that ship in the plugin:
 
@@ -133,10 +118,10 @@ All 24 structures, rendered from the Blender blueprints that ship in the plugin:
 
 ## Verification
 
-Smoke tests on Paper 26.3 (build 277) with the new build:
+Smoke tests on Paper 26.3 (build 277):
 
-- A new world with `AlpineAtlas/worldgen` enabled: the plugin registered structures, `/datapack list enabled` showed the pack, and `/atlas`, `/atlas terrain`, and `/atlas locate` produced their output. After generating 144 new chunks, 17 supply chests were found; 11 carried the plugin tag and stocked loot, and 0 had blocked tops. Records were written to `alpineatlas-buildings.tsv` inside the world folder.
-- A new world with the pack explicitly disabled through `initial-disabled-packs`: the plugin detected that the world lacked the pack, skipped structure registration, and `/atlas` reported the actual height Y=-64 to 319 and sea level 63. No structure populator was registered.
+- Earlier releases (0.5.2), pack enabled: a new world with `AlpineAtlas/worldgen` enabled registered the plugin's structures, `/datapack list enabled` showed the pack, and `/atlas`, `/atlas terrain`, and `/atlas locate` produced their output. After generating 144 new chunks, 17 supply chests were found; 11 carried the plugin tag and stocked loot, and 0 had blocked tops. Records were written to `alpineatlas-buildings.tsv` inside the world folder.
+- Earlier releases (0.5.2), pack disabled: a new world with the pack explicitly disabled through `initial-disabled-packs` made the plugin detect that the world lacked the pack, skip structure registration, and report the actual height Y=-64 to 319 and sea level 63 through `/atlas`. No structure populator was registered.
 - Slope-aware placement (0.8.0), two fresh worlds with different seeds. Seed 20261224: 27 buildings placed, 28 tagged and stocked supply chests, 0 blocked. Seed 777333111: 17 buildings placed, 17 tagged and stocked supply chests, 0 blocked.
 - Block-by-block comparison of the placed structures against the blueprints: 38,198 blocks matched with 1 mismatch on seed 20261224, and 28,131 matched with 2 mismatches on seed 777333111. Every mismatch is a single block where the blueprint expects `minecraft:stone` but the world holds a natural `minecraft:granite` or `minecraft:dirt` block — under 0.01 percent of all placed blocks.
 
