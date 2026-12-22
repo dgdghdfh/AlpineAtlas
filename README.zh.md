@@ -2,6 +2,37 @@
 
 面向 Paper 26.3 的高山世界生成插件，JAR 内置数据包，服务器无需另装模组。
 
+## 下载
+
+- [0.8.0 版 - AlpineAtlas-0.8.0.jar](https://github.com/dgdghdfh/AlpineAtlas/releases/download/0.8.0/AlpineAtlas-0.8.0.jar)（981 KB）
+
+## 仓库结构
+
+| 路径 | 内容 |
+| --- | --- |
+| `src/main/java/dev/alpineatlas/` | 插件本体：引导、蓝本读取、结构生成、建筑索引。 |
+| `src/main/resources/blueprints.bin` | 24 种建筑打包后的体素蓝本（二进制格式 v2）。 |
+| `src/main/resources/worldgen_pack/` | 内置的 `AlpineAtlas/worldgen` 数据包（高程、生物群系、维度类型）。 |
+| `blender/` | 设计这些蓝本的 Blender 源码，以及导出的设计 JSON。 |
+| `tools/` | 地形起伏构建脚本与高程瓦片抓取脚本。 |
+| `docs/` | 地形高程预览图与建筑总览渲染图。 |
+
+
+## 仓库结构
+
+- [0.8.0 版 - AlpineAtlas-0.8.0.jar](https://github.com/dgdghdfh/AlpineAtlas/releases/download/0.8.0/AlpineAtlas-0.8.0.jar)（981 KB）
+
+## 仓库结构
+
+| 路径 | 内容 |
+| --- | --- |
+| src/main/java/dev/alpineatlas/ | 插件本体：引导、蓝本读取、结构生成、建筑索引。 |
+| src/main/resources/blueprints.bin | 24 种建筑打包后的体素蓝本（二进制格式 v2）。 |
+| src/main/resources/worldgen_pack/ | 内置的 AlpineAtlas/worldgen 数据包（高程、生物群系、维度类型）。 |
+| lender/ | 设计这些蓝本的 Blender 源码，以及导出的设计 JSON。 |
+| 	ools/ | 地形起伏构建脚本与高程瓦片抓取脚本。 |
+| docs/ | 地形高程预览图与建筑总览渲染图。 |
+
 ## 0.8.0 改动
 
 - **建筑地基贴合坡地。** 24 个蓝本生成时按南低北高的地形参考重排地基：台基与墙脚向下补出石质裙脚，地基不再悬空，坡地高处的基础会被填实。地基与铺装按所在列逐格贴合坡面。
@@ -76,7 +107,13 @@ buildings:
 
 下图是生成器高度场的本地预览，不是游戏内截图。它标出高低起伏，颜色仅用于显示海平面、平原、丘陵和高山。
 
-![AlpineAtlas 地形高度场预览](terrain-overview.png)
+![AlpineAtlas 地形高度场预览](docs/terrain-overview.png)
+
+## 建筑一览
+
+以下 24 种建筑全部由插件内置蓝本渲染而来：
+
+![AlpineAtlas 建筑总览](docs/buildings-overview.png)
 
 ## 原版矿物、生物群系与运行负担
 
@@ -100,6 +137,8 @@ buildings:
 
 - 启用 `AlpineAtlas/worldgen` 的新世界：插件注册成功，`/datapack list enabled` 显示数据包已启用，`/atlas`、`/atlas terrain`、`/atlas locate` 输出正常；生成 144 个新区块后，探测到 17 个补给箱，其中 11 个带插件标记且装有战利品、0 个被遮挡；建筑记录写入世界文件夹内的 `alpineatlas-buildings.tsv`。
 - 通过 `initial-disabled-packs` 明确不启用数据包的新世界：插件识别到该世界未启用数据包，跳过建筑注册，`/atlas` 显示实际高度 Y=-64 至 319、海平面 63，且不注册结构生成器。
+- 坡地贴合放置（0.8.0），两个不同种子的全新世界。种子 20261224：放置 27 座建筑，28 个补给箱带标记且装有战利品、0 个被遮挡；种子 777333111：放置 17 座建筑，17 个补给箱带标记且装有战利品、0 个被遮挡。
+- 逐块比对放置结果与蓝本：种子 20261224 匹配 38,198 个方块、仅 1 处不符；种子 777333111 匹配 28,131 个方块、仅 2 处不符。不符项均为单个方块：蓝本期望 `minecraft:stone`，世界里却是天然的 `minecraft:granite` 或 `minecraft:dirt`，占比不足 0.01%。
 
 ## 构建
 

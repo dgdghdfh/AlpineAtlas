@@ -1,6 +1,6 @@
 # Terrain data and attribution
 
-AlpineAtlas 0.5.2 includes generalized, resampled Terrarium elevation samples for fourteen named real-world landforms. The underlying source data are distributed as Terrain Tiles. TileZen describes the [Terrarium encoding and source data](https://www.mapzen.com/blog/terrain-tile-service/). The generated density splines are bundled with the plugin, so the server needs no terrain-data network access.
+AlpineAtlas 0.8.0 includes generalized, resampled Terrarium elevation samples for fourteen named real-world landforms. The underlying source data are distributed as Terrain Tiles. TileZen describes the [Terrarium encoding and source data](https://www.mapzen.com/blog/terrain-tile-service/). The generated density splines are bundled with the plugin, so the server needs no terrain-data network access.
 
 ## In-game locations
 

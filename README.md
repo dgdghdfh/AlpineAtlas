@@ -2,6 +2,37 @@
 
 Paper 26.3 terrain and structures plugin. Its custom world-generation data pack is bundled in the plugin JAR.
 
+## Download
+
+- [Release 0.8.0 - AlpineAtlas-0.8.0.jar](https://github.com/dgdghdfh/AlpineAtlas/releases/download/0.8.0/AlpineAtlas-0.8.0.jar) (981 KB)
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `src/main/java/dev/alpineatlas/` | The plugin: bootstrap, blueprint reader, structure populator, building index. |
+| `src/main/resources/blueprints.bin` | Packed voxel blueprints for all 24 structures (binary format v2). |
+| `src/main/resources/worldgen_pack/` | The bundled `AlpineAtlas/worldgen` data pack (elevation, biomes, dimension type). |
+| `blender/` | The Blender source that designs the blueprints, plus the exported design JSON. |
+| `tools/` | Terrain relief builder and the elevation-tile fetcher. |
+| `docs/` | Terrain elevation preview and the structure overview render. |
+
+
+## Repository layout
+
+- [Release 0.8.0 - AlpineAtlas-0.8.0.jar](https://github.com/dgdghdfh/AlpineAtlas/releases/download/0.8.0/AlpineAtlas-0.8.0.jar) (981 KB)
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| src/main/java/dev/alpineatlas/ | The plugin: bootstrap, blueprint reader, structure populator, building index. |
+| src/main/resources/blueprints.bin | Packed voxel blueprints for all 24 structures (binary format v2). |
+| src/main/resources/worldgen_pack/ | The bundled AlpineAtlas/worldgen data pack (elevation, biomes, dimension type). |
+| lender/ | The Blender source that designs the blueprints, plus the exported design JSON. |
+| 	ools/ | Terrain relief builder and the elevation-tile fetcher. |
+| docs/ | Terrain elevation preview and the structure overview render. |
+
 ## 0.8.0 changes
 
 - **Foundations now follow the slope.** All 24 blueprints are rebuilt against a south-low/north-high terrain reference: plinths and wall bases gain stone skirts that reach down to the slope instead of hanging in the air, and ground above the building is filled in. Ground paving is re-seated column by column to the slope.
@@ -76,7 +107,13 @@ The pack sets the Overworld range to Y=-64 through Y=1983 and sea level to Y=95.
 
 This is a local preview of the generated elevation field, not an in-game screenshot. Its colors illustrate elevation bands and the placements of the real-terrain samples.
 
-![AlpineAtlas terrain elevation preview](terrain-overview.png)
+![AlpineAtlas terrain elevation preview](docs/terrain-overview.png)
+
+## Structures
+
+All 24 structures, rendered from the Blender blueprints that ship in the plugin:
+
+![AlpineAtlas structures overview](docs/buildings-overview.png)
 
 ## Ores, biomes, and performance
 
@@ -100,6 +137,8 @@ Smoke tests on Paper 26.3 (build 277) with the new build:
 
 - A new world with `AlpineAtlas/worldgen` enabled: the plugin registered structures, `/datapack list enabled` showed the pack, and `/atlas`, `/atlas terrain`, and `/atlas locate` produced their output. After generating 144 new chunks, 17 supply chests were found; 11 carried the plugin tag and stocked loot, and 0 had blocked tops. Records were written to `alpineatlas-buildings.tsv` inside the world folder.
 - A new world with the pack explicitly disabled through `initial-disabled-packs`: the plugin detected that the world lacked the pack, skipped structure registration, and `/atlas` reported the actual height Y=-64 to 319 and sea level 63. No structure populator was registered.
+- Slope-aware placement (0.8.0), two fresh worlds with different seeds. Seed 20261224: 27 buildings placed, 28 tagged and stocked supply chests, 0 blocked. Seed 777333111: 17 buildings placed, 17 tagged and stocked supply chests, 0 blocked.
+- Block-by-block comparison of the placed structures against the blueprints: 38,198 blocks matched with 1 mismatch on seed 20261224, and 28,131 matched with 2 mismatches on seed 777333111. Every mismatch is a single block where the blueprint expects `minecraft:stone` but the world holds a natural `minecraft:granite` or `minecraft:dirt` block — under 0.01 percent of all placed blocks.
 
 ## Build
 
